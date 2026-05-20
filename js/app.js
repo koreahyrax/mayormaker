@@ -164,10 +164,14 @@ function growthStars(index) {
 
 /** 문항 번호(0-based)에 따른 성장 단계 캐릭터 */
 function getCharacterSrc(questionIndex) {
-  if (questionIndex <= 2) return "5boy.png"; // 1~3번
-  if (questionIndex <= 5) return "10boy.png"; // 4~6번
-  if (questionIndex <= 8) return "15boy.png"; // 7~9번
-  return "20boy.png"; // 10~12번
+  const n = QUESTIONS.length;
+  const t1 = Math.max(0, Math.ceil(n * 0.25) - 1);
+  const t2 = Math.max(t1, Math.ceil(n * 0.5) - 1);
+  const t3 = Math.max(t2, Math.ceil(n * 0.75) - 1);
+  if (questionIndex <= t1) return "5boy.png";
+  if (questionIndex <= t2) return "10boy.png";
+  if (questionIndex <= t3) return "15boy.png";
+  return "20boy.png";
 }
 
 const CHARACTER_FADE_MS = 450;
@@ -297,6 +301,8 @@ function renderQuestion() {
   $("#hud-week").textContent = String(q.week).padStart(2, "0");
   const dayEl = $("#hud-day");
   if (dayEl) dayEl.textContent = String(state.questionIndex + 1);
+  const dayTotalEl = $("#hud-day-total");
+  if (dayTotalEl) dayTotalEl.textContent = String(total);
   $("#hud-progress").style.width = `${pct}%`;
   $("#scene-tag").textContent = q.scene;
   updateCharacterImage(state.questionIndex);
