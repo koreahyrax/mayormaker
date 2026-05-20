@@ -207,10 +207,10 @@ function updateSidebarStats() {
   const base = 28 + i * 5;
   const s = state.scores;
   const vals = {
-    morals: Math.min(999, base + s.kwonyoungguk * 8 + s.jeongwono * 2),
-    intel: Math.min(999, base + s.leeseunghyun * 8 + s.osehun * 2),
-    social: Math.min(999, base + s.jeongwono * 8 + s.kwonyoungguk * 2),
-    stamina: Math.min(999, base + s.osehun * 8 + s.leeseunghyun * 2),
+    morals: Math.min(999, base + s.jeongwono * 8 + s.osehun * 2),
+    intel: Math.min(999, base + s.osehun * 8 + s.jeongwono * 2),
+    social: Math.min(999, base + s.jeongwono * 8 + s.osehun * 2),
+    stamina: Math.min(999, base + s.osehun * 8 + s.jeongwono * 2),
   };
   document.querySelectorAll("[data-stat]").forEach((el) => {
     const key = el.dataset.stat;
@@ -473,7 +473,7 @@ function renderSourcesCarousel() {
       card.innerHTML = `
         <p class="carousel-card__choice">내 선택: ${escapeHtml(ans.label)}</p>
         <p class="carousel-card__excerpt">${escapeHtml(ans.source?.excerpt ?? "")}</p>
-        <p class="carousel-card__cite">${escapeHtml(ans.source?.citation ?? "report.pdf")}</p>
+        <p class="carousel-card__cite">${escapeHtml(ans.source?.citation ?? "ohandjung.pdf")}</p>
         <a class="carousel-card__link" href="${escapeAttr(ans.source?.url ?? "#")}" target="_blank" rel="noopener noreferrer">출처 링크 열기 →</a>
       `;
     }
