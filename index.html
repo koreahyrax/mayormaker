@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="서울시장메이커 — 육성 시뮬레이션으로 나에게 맞는 서울시장 후보를 찾아보세요" />
+    <meta name="theme-color" content="#000000" />
+    <title>서울시장메이커</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=17" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <!-- 시작 -->
+      <section id="screen-start" class="screen screen--start pm-night-sky screen--active">
+        <div class="pm-shell pm-shell--title">
+          <header class="pm-title-screen">
+            <img
+              src="title.png"
+              alt="서울시장메이커"
+              class="pm-title-screen__image"
+              width="380"
+              height="auto"
+            />
+            <p class="pm-title-screen__eyebrow">— 2026 서울특별시장 —</p>
+            <p class="pm-title-screen__sub">SEOUL MAYOR MAKER</p>
+          </header>
+
+          <div class="pm-panel pm-panel--inset">
+            <p class="pm-panel__lead">
+              12번의 특별한 하루를 지나며<br />
+              아이가 어떤 후보의 길로 자라는지 알아보세요.
+            </p>
+
+            <form id="start-form" class="start-form">
+              <div class="pm-hint-frame" role="group" aria-label="부모 정보 선택">
+                <p class="pm-panel__parent-hint">부모가 될 여러분의 정보를 선택해 주세요</p>
+              </div>
+              <fieldset class="pm-field">
+                <legend class="pm-field__legend">성별</legend>
+                <div class="pm-chips" id="gender-chips"></div>
+              </fieldset>
+              <fieldset class="pm-field">
+                <legend class="pm-field__legend">나이대</legend>
+                <div class="pm-chips" id="age-chips"></div>
+              </fieldset>
+              <button type="submit" class="pm-btn pm-btn--schedule" disabled id="btn-start">
+                육성 시작
+              </button>
+            </form>
+          </div>
+
+          <aside class="pm-disclaimer">
+            <p id="disclaimer-start">
+              본 서비스는 AI가 공개 자료를 바탕으로 제작되었으며, 실제 후보자의 공식 입장·공약과 차이가 있을 수 있습니다. 참고용으로만 활용해 주세요.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 질문 -->
+      <section id="screen-quiz" class="screen screen--quiz" hidden>
+        <div class="pm-shell pm-shell--game">
+          <div class="pm-game-layout">
+            <div class="pm-room-stage">
+              <div class="pm-date-box pm-date-box--overlay pm-frame-gold" aria-label="육성 일정">
+                <div class="pm-date-box__row">
+                  <span class="pm-date-box__label">YEAR</span>
+                  <span class="pm-date-box__val pm-date-box__val--year">2026</span>
+                </div>
+                <div class="pm-date-box__row">
+                  <span class="pm-date-box__label">WEEK</span>
+                  <span id="hud-week" class="pm-date-box__val">01</span>
+                </div>
+                <div class="pm-date-box__day">
+                  <span id="hud-day" class="pm-date-box__day-num">1</span>
+                  <span class="pm-date-box__day-sub">/ 12</span>
+                </div>
+                <div class="pm-date-box__scene" id="scene-tag">특별한 하루</div>
+                <div class="pm-date-box__progress">
+                  <span class="pm-date-box__progress-label">육성 진행</span>
+                  <div class="pm-progress-bar">
+                    <div id="hud-progress" class="pm-progress-bar__fill" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pm-room pm-frame-gold">
+                <div class="pm-room__wall" aria-hidden="true"></div>
+                <div class="pm-room__curtain pm-room__curtain--l" aria-hidden="true"></div>
+                <div class="pm-room__curtain pm-room__curtain--r" aria-hidden="true"></div>
+                <div class="pm-room__bed" aria-hidden="true"></div>
+                <div class="pm-room__table" aria-hidden="true">
+                  <span class="pm-room__vase"></span>
+                </div>
+                <div class="pm-room__frame" aria-hidden="true"></div>
+                <div class="pm-room__character">
+                  <img src="5boy.png" alt="육성 중인 아이" class="pm-character" id="character-img" />
+                </div>
+                <div class="pm-dialogue pm-frame-inner">
+                  <p class="pm-dialogue__situation" id="situation-text"></p>
+                  <p class="pm-dialogue__child" id="child-text"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 선택지 -->
+          <div class="pm-choices pm-frame-gold" id="choices-panel">
+            <p class="pm-choices__title">— 아빠의 조언을 골라 주세요 —</p>
+            <div id="choices-list" class="pm-choices__list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 왕의 말 (결과 직전) -->
+      <section id="screen-king" class="screen screen--king pm-night-sky" hidden>
+        <div class="pm-king-screen">
+          <div class="pm-king-portrait pm-frame-gold" role="img" aria-label="왕">
+            <div class="pm-frame-inner pm-king-portrait__inner">
+              <img src="King.png" alt="" class="pm-king-portrait__img" width="280" height="280" />
+            </div>
+          </div>
+          <div class="pm-king-dialogue pm-frame-gold" id="king-dialogue-box">
+            <div class="pm-frame-inner pm-king-dialogue__inner">
+              <div id="king-dialogue-text" class="pm-king-dialogue__text" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section id="screen-result" class="screen screen--result" hidden>
+        <div class="pm-shell pm-shell--ending">
+          <header class="pm-ending-head pm-frame-gold">
+            <p class="pm-ending-head__eyebrow">육성 완료 · 성인이 된 아이는</p>
+            <h2 id="result-top-name" class="pm-ending-head__name"></h2>
+            <p id="result-top-percent" class="pm-ending-head__percent"></p>
+            <p id="result-top-party" class="pm-ending-head__party"></p>
+          </header>
+
+          <div class="pm-ending-stage pm-frame-gold">
+            <div class="pm-room__wall pm-room__wall--result" aria-hidden="true"></div>
+            <img id="result-character" src="" alt="" class="pm-character pm-character--ending" />
+            <div class="pm-ending-spotlight" aria-hidden="true"></div>
+          </div>
+
+          <div class="pm-ending-stats pm-frame-gold">
+            <p class="pm-ending-stats__title">— 후보별 일치도 —</p>
+            <div class="result-bars" id="result-bars"></div>
+          </div>
+
+          <aside class="pm-disclaimer pm-disclaimer--light">
+            <p id="disclaimer-result">
+              본 서비스는 AI가 공개 자료를 바탕으로 제작되었으며, 실제 후보자의 공식 입장·공약과 차이가 있을 수 있습니다. 참고용으로만 활용해 주세요.
+            </p>
+          </aside>
+
+          <section class="pm-sources pm-frame-gold">
+            <h3 class="pm-sources__title">내가 고른 답과 자료 출처</h3>
+            <p class="pm-sources__desc">각 문항별 report.pdf 연결 내용</p>
+            <div id="sources-carousel-root"></div>
+          </section>
+
+          <footer class="pm-ending-actions">
+            <button type="button" class="pm-btn pm-btn--schedule" id="btn-share">공유하기</button>
+            <button type="button" class="pm-btn pm-btn--secondary" id="btn-feedback">
+              정정 요청 및 전체 결과 확인
+            </button>
+            <button type="button" class="pm-btn pm-btn--ghost" id="btn-restart">처음부터 다시 육성</button>
+          </footer>
+        </div>
+      </section>
+    </div>
+
+    <dialog id="info-modal" class="pm-modal">
+      <div class="pm-modal__box pm-frame-gold">
+        <button type="button" class="pm-modal__close" id="modal-close" aria-label="닫기">×</button>
+        <h3 class="pm-modal__title">선택지 설명</h3>
+        <p id="modal-body" class="pm-modal__body"></p>
+      </div>
+    </dialog>
+
+    <dialog id="feedback-modal" class="pm-modal pm-modal--wide">
+      <div class="pm-modal__box pm-frame-gold">
+        <button type="button" class="pm-modal__close" id="feedback-close" aria-label="닫기">×</button>
+        <h3 class="pm-modal__title">전체 결과 · 정정 요청</h3>
+        <div id="feedback-full-results" class="feedback-results"></div>
+        <form id="feedback-form" class="feedback-form">
+          <label for="feedback-text">정정 요청 (선택)</label>
+          <textarea
+            id="feedback-text"
+            rows="4"
+            placeholder="잘못된 내용이나 개선 의견을 적어 주세요."
+          ></textarea>
+          <button type="submit" class="pm-btn pm-btn--schedule">요청 보내기 (메일)</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="js/app.js?v=13"></script>
+  </body>
+</html>
