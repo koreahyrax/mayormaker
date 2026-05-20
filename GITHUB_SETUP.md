@@ -13,15 +13,13 @@ GitHub에서 만든 저장소 페이지 → 초록색 **Code** 버튼 → HTTPS 
 예시:
 
 ```
-https://github.com/내아이디/votewell.git
+https://github.com/koreahyrax/mayormaker.git
 ```
 
 ## 2. GitHub에 연결하고 올리기
 
-**아래 `내아이디/votewell` 부분을 본인 저장소 주소로 바꿔서** 실행하세요.
-
 ```bash
-git remote add origin https://github.com/내아이디/votewell.git
+git remote add origin https://github.com/koreahyrax/mayormaker.git
 git push -u origin main
 ```
 
@@ -42,7 +40,7 @@ git push -u origin main
 몇 분 후 아래 형식으로 접속됩니다.
 
 ```
-https://내아이디.github.io/votewell/
+https://koreahyrax.github.io/mayormaker/
 ```
 
 (저장소 이름이 `votewell` 이 아니면 그 이름으로 바뀝니다.)
@@ -50,11 +48,37 @@ https://내아이디.github.io/votewell/
 ## 이미 `remote` 가 있다고 나올 때
 
 ```bash
-git remote set-url origin https://github.com/내아이디/votewell.git
+git remote set-url origin https://github.com/koreahyrax/mayormaker.git
 git push -u origin main
 ```
 
-## 코드 수정 후 다시 올리기
+## 브랜치 (업데이트 작업용)
+
+| 브랜치 | 용도 |
+|--------|------|
+| `main` | **공개 사이트** (GitHub Pages). 안정 버전만 |
+| `develop` | 큰 수정·실험 작업 |
+
+일상적인 수정은 **`develop`에서** 하고, 배포할 때만 `main`에 반영합니다.
+
+```bash
+# develop에서 작업 중 (기본)
+git checkout develop
+git add .
+git commit -m "수정 내용"
+git push
+
+# 배포: GitHub에서 develop → main Pull Request 머지
+# 또는 터미널:
+git checkout main
+git pull
+git merge develop
+git push origin main
+```
+
+첫 공개 버전 태그: `v1.0.0` (롤백용 북마크)
+
+## 코드 수정 후 다시 올리기 (`main`에 직접 올릴 때)
 
 ```bash
 cd /Users/jowonheung/Desktop/votewell

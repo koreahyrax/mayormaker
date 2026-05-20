@@ -15,6 +15,6 @@
 1. GitHub 저장소에 코드를 올립니다 (`git push`)
 2. 저장소 **Settings → Pages**
 3. **Branch**: `main`, **Folder**: `/ (root)` → Save
-4. 1~2분 후 `https://(GitHub아이디).github.io/(저장소이름)/` 에서 접속
+4. 1~2분 후 https://koreahyrax.github.io/mayormaker/ 에서 접속
 
 자세한 첫 업로드 방법은 `GITHUB_SETUP.md` 를 참고하세요.
